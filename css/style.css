@@ -1,0 +1,355 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    /* Premium Midnight (Stable Luxe - Dark Mode) */
+    --bg-body: #050810;
+    --bg-navbar: #050810;
+    --bg-card: rgba(16, 24, 48, 0.75);
+    --text-main: #ffffff;
+    --text-muted: #94a3b8;
+    --primary: #00f2ff;
+    --secondary: #cc00ff;
+    --neon-gradient: linear-gradient(135deg, #00f2ff 0%, #cc00ff 100%);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --card-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+    --input-bg: rgba(255, 255, 255, 0.05);
+
+    --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="light"] {
+    /* Hyper-Neon Radiant (Stable Luxe - Colored Light Mode) */
+    --bg-body: linear-gradient(135deg, #2a767e 0%, #6619b4 100%);
+    --bg-navbar: linear-gradient(135deg, #2a767e 0%, #6619b4 100%);
+    --bg-card: rgba(255, 255, 255, 0.92);
+    --text-main: #050810;
+    --text-muted: #334155;
+    --primary: #08b1ff;
+    --secondary: #7c3aed;
+    --card-border: rgba(14, 165, 233, 0.15);
+    --card-shadow: 0 15px 45px rgba(15, 23, 42, 0.08);
+    --input-bg: rgba(255, 255, 255, 0.9);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg-body);
+    background-attachment: fixed;
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: all 0.5s ease;
+    min-height: 100vh;
+}
+
+/* Theme Utilities */
+.theme-text {
+    color: var(--text-main) !important;
+}
+
+.theme-muted {
+    color: var(--text-muted) !important;
+}
+
+/* Preloader */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+}
+
+.orbital-container {
+    width: 100px;
+    height: 100px;
+    position: relative;
+}
+
+.orbital-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 3px solid transparent;
+    border-top: 3px solid var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    box-shadow: 0 0 20px var(--primary);
+}
+
+.orbital-inner {
+    position: absolute;
+    width: 60%;
+    height: 60%;
+    top: 20%;
+    left: 20%;
+    border: 3px solid transparent;
+    border-bottom: 3px solid var(--secondary);
+    border-radius: 50%;
+    animation: spin-reverse 1.5s linear infinite;
+    box-shadow: 0 0 20px var(--secondary);
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes spin-reverse {
+    from {
+        transform: rotate(360deg);
+    }
+
+    to {
+        transform: rotate(0deg);
+    }
+}
+
+/* Luxe Functional Navbar */
+.navbar-custom {
+    background: var(--bg-navbar);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border-bottom: 1px solid var(--card-border);
+    padding: 1rem 0;
+}
+
+.navbar-brand {
+    font-weight: 800;
+    font-size: 1.8rem;
+    color: var(--text-main) !important;
+    letter-spacing: -1.2px;
+}
+
+.navbar-brand span {
+    background: var(--neon-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-link {
+    font-weight: 700;
+    color: var(--text-main) !important;
+    margin: 0 12px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition);
+}
+
+.nav-link:hover {
+    color: var(--primary) !important;
+    transform: translateY(-2px);
+}
+
+/* Search Bar (Sleek Expandable) */
+.nav-search-container {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    overflow: hidden;
+    transition: width 0.4s ease;
+    border-radius: 20px;
+    background: var(--input-bg);
+}
+
+.nav-search-container:hover,
+.nav-search-container:focus-within {
+    width: 200px;
+}
+
+.nav-search-container input {
+    height: 100%;
+    width: 100%;
+    padding-left: 45px;
+    border: none;
+    background: transparent;
+    color: var(--text-main);
+    font-size: 0.9rem;
+    outline: none;
+}
+
+.nav-search-container i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+}
+
+/* Hyper-Neon Luxe Cards */
+.product-card {
+    background: var(--bg-card) !important;
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--card-border) !important;
+    border-radius: 30px !important;
+    overflow: hidden;
+    transition: var(--transition) !important;
+    box-shadow: var(--card-shadow) !important;
+}
+
+.product-card:hover {
+    transform: translateY(-12px);
+    border-color: var(--primary) !important;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35) !important;
+}
+
+.product-card .card-img-top {
+    height: 280px;
+    object-fit: cover;
+}
+
+.wishlist-btn {
+    transition: var(--transition);
+    opacity: 0.7;
+    z-index: 10;
+}
+
+.wishlist-btn:hover {
+    opacity: 1;
+    transform: scale(1.2);
+    color: var(--secondary) !important;
+}
+
+.wishlist-btn i.fa-solid {
+    color: var(--secondary) !important;
+}
+
+/* Buttons & Elements */
+.btn-primary,
+.btn-custom {
+    background: var(--neon-gradient) !important;
+    border: none !important;
+    border-radius: 14px !important;
+    padding: 0.8rem 2rem !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    box-shadow: 0 10px 25px rgba(0, 242, 255, 0.35) !important;
+    transition: var(--transition) !important;
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(204, 0, 255, 0.45) !important;
+}
+
+.btn-ghost-luxe {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: var(--text-main) !important;
+    font-weight: 800 !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition);
+}
+
+.btn-ghost-luxe:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: var(--primary) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Footer - Unified Luxe */
+.footer-custom {
+    background: #050810;
+    border-top: 1px solid var(--card-border);
+    padding: 70px 0;
+    color: #ffffff;
+}
+
+.footer-custom h5 {
+    color: #ffffff;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+}
+
+/* Neon Wave Accent */
+.neon-wave {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: var(--neon-gradient);
+    box-shadow: 0 0 25px var(--primary);
+    z-index: 1005;
+}
+
+
+/* Prestige Input Styles */
+.luxe-input-group {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    padding: 12px 20px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.luxe-input-group:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.luxe-input-group:focus-within {
+    background: rgba(0, 242, 255, 0.02);
+    border-color: var(--primary);
+    box-shadow: 0 0 20px rgba(0, 242, 255, 0.15), inset 0 0 10px rgba(0, 242, 255, 0.05);
+    transform: translateY(-2px);
+}
+
+.luxe-input-group label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 4px;
+    display: block;
+    letter-spacing: 1px;
+    opacity: 0.8;
+}
+
+.luxe-input-group input, .luxe-input-group textarea {
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    width: 100%;
+    outline: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 2px 0;
+}
+
+.luxe-input-group input::placeholder {
+    color: rgba(255, 255, 255, 0.2);
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--neon-gradient);
+    border-radius: 20px;
+}
