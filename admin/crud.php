@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once 'db.php';
+require_once '../includes/db.php';
 
 // Handle CRUD operations
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -57,23 +57,20 @@ if (isset($_GET['edit'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>King Store</title>
+    <title>VILO SHOP</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="css/style.css?v=<?php echo time(); ?>" rel="stylesheet">
+    <link href="../assets/css/style.css?v=<?php echo time(); ?>" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="d-flex flex-column min-vh-100">
     <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
         <div class="container">
-            <a class="navbar-brand" href="index.php">
-                <i class="fa-solid fa-crown me-2" style="color: var(--primary);"></i><span>KING</span>STORE
+            <a class="navbar-brand" href="../pages/index.php">
+                <i class="fa-solid fa-crown me-2" style="color: var(--primary);"></i><span>VILO</span>SHOP
             </a>
             <div class="d-flex align-items-center gap-3">
-                <a href="products.php" class="btn btn-outline-primary btn-sm">
+                <a href="../pages/products.php" class="btn btn-outline-primary btn-sm">
                     <i class="fa-solid fa-store me-2"></i>View Products
-                </a>
-                <a href="auth.php?logout=1" class="btn btn-danger btn-sm">
-                    <i class="fa-solid fa-right-from-bracket me-2"></i>Logout
                 </a>
             </div>
         </div>

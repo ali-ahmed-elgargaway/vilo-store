@@ -1,6 +1,6 @@
 <?php 
-require_once 'db.php'; 
-include 'header.php'; 
+require_once '../includes/db.php'; 
+include '../includes/header.php'; 
 ?>
 
 <div class="container pb-5 fade-in-up">
@@ -11,9 +11,9 @@ include 'header.php';
     <div class="card border-0 shadow-lg rounded-4 overflow-hidden mb-5">
         <div class="row g-0">
             <div class="col-md-6 bg-primary text-white p-5 d-flex flex-column justify-content-center">
-                <h2 class="display-6 fw-bold mb-4">The Story Behind King Store</h2>
+                <h2 class="display-6 fw-bold mb-4">The Story Behind VILO SHOP</h2>
                 <p class="lead mb-0" style="font-weight: 300; line-height: 1.8;">
-                    Founded with a passion for excellence, King Store is your premium destination for top-tier products. We believe that shopping should be a luxurious experience, not just a transaction. That's why we meticulously curate every item in our catalog to ensure it meets the royal standard you deserve.
+                    Founded with a passion for excellence, VILO SHOP is your premium destination for top-tier products. We believe that shopping should be a luxurious experience, not just a transaction. That's why we meticulously curate every item in our catalog to ensure it meets the royal standard you deserve.
                 </p>
             </div>
             <div class="col-md-6 p-5 bg-white">
@@ -25,7 +25,7 @@ include 'header.php';
                 <div class="bg-light border-start border-4 border-warning p-4 rounded-3 mt-4 hover-scale shadow-sm">
                     <h4 class="h5 fw-bold text-dark mb-2"><i class="fa-solid fa-crown text-warning me-2"></i>The Royal Guarantee</h4>
                     <p class="text-muted mb-0">
-                        We stand by the quality of our products 100%. Shopping with King Store means you are always treated like royalty, with exclusive products, a highly secure checkout, and lightning-fast shipping right to your doorstep.
+                        We stand by the quality of our products 100%. Shopping with VILO SHOP means you are always treated like royalty, with exclusive products, a highly secure checkout, and lightning-fast shipping right to your doorstep.
                     </p>
                 </div>
             </div>
@@ -33,4 +33,4 @@ include 'header.php';
     </div>
 </div>
 
-<?php include 'footer.php'; ?>
+<?php include '../includes/footer.php'; ?>

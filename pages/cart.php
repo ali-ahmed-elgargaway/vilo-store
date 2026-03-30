@@ -1,6 +1,6 @@
 <?php 
-require_once 'db.php'; 
-include 'header.php'; 
+require_once '../includes/db.php'; 
+include '../includes/header.php'; 
 ?>
 
 <div class="container pb-5 fade-in-up">
@@ -124,4 +124,4 @@ include 'header.php';
     <?php } ?>
 </div>
 
-<?php include 'footer.php'; ?>
+<?php include '../includes/footer.php'; ?>

@@ -1,12 +1,12 @@
 <?php 
-require_once 'db.php'; 
+require_once '../includes/db.php'; 
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $name = $_POST['name'];
     $email = $_POST['email'];
     $message = $_POST['message'];
     
-    $msg = "Thank you $name! Your message has been sent successfully.";
+    $msg = "شكرًا لك $name! تم إرسال رسالتك بنجاح.";
     if(!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest') {
         echo $msg;
         exit();
@@ -16,8 +16,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     exit();
 }
 
-include 'header.php'; 
+include '../includes/header.php'; 
 ?>
+
+<?php if (isset($_GET['msg'])): ?>
+<div class="container fade-in-up">
+    <div class="alert alert-success border-0 rounded-4 shadow-lg p-4 mb-4 text-center" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white;">
+        <i class="fa-solid fa-circle-check fa-2x mb-3"></i>
+        <h4 class="fw-bold mb-2">تم بنجاح!</h4>
+        <p class="mb-0 lead"><?php echo htmlspecialchars($_GET['msg']); ?></p>
+    </div>
+</div>
+<?php endif; ?>
 
 <div class="container pb-5 fade-in-up">
     <div class="d-flex align-items-center mb-5 border-bottom pb-3">
@@ -65,7 +75,7 @@ include 'header.php';
         <div class="col-lg-7">
             <div class="card border-0 shadow-lg rounded-4 p-5 h-100">
                 <h3 class="fw-bold text-dark mb-4">Send us a Message</h3>
-                <form action="contact.php" method="POST" class="ajax-form">
+                <form action="../pages/contact.php" method="POST" class="ajax-form">
                     <div class="mb-4">
                         <label class="form-label fw-bold text-muted">Full Name</label>
                         <input type="text" name="name" required class="form-control form-control-lg bg-light border-0 px-4">
@@ -90,4 +100,4 @@ include 'header.php';
     </div>
 </div>
 
-<?php include 'footer.php'; ?>
+<?php include '../includes/footer.php'; ?>

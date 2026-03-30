@@ -1,6 +1,6 @@
 <?php 
-require_once 'db.php'; 
-include 'header.php'; 
+require_once '../includes/db.php'; 
+include '../includes/header.php'; 
 
 // Helper to check wishlist
 function in_wishlist($conn, $product_id) {
@@ -15,13 +15,10 @@ function in_wishlist($conn, $product_id) {
 
 <div class="container pb-5">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5 border-bottom pb-3">
-        <div class="d-flex flex-column flex-md-row align-items-md-center gap-3">
+        <div>
             <h1 class="display-5 fw-bold theme-text m-0">
                 <?php echo isset($_GET['search']) ? "Results for: " . htmlspecialchars($_GET['search']) : "All Products"; ?>
             </h1>
-            <a href="crud.php" class="btn btn-warning btn-sm">
-                <i class="fa-solid fa-crown me-2"></i>CRUD Admin
-            </a>
         </div>
         <div class="d-flex flex-wrap gap-2 mt-3 mt-md-0 pb-2">
             <a href="products.php" class="btn btn-sm <?php echo !isset($_GET['category']) ? 'btn-primary' : 'btn-outline-primary'; ?> rounded-pill px-3">All</a>
@@ -72,7 +69,7 @@ function in_wishlist($conn, $product_id) {
                             
                             <div class="mt-auto d-flex justify-content-between align-items-center border-top border-white border-opacity-10 pt-3">
                                 <span class="fw-bold text-primary">$<?php echo $product['price']; ?></span>
-                                <form action="add_to_cart.php" method="POST" class="m-0">
+                                <form action="../includes/add_to_cart.php" method="POST" class="m-0">
                                     <input type="hidden" name="product_id" value="<?php echo $product['id']; ?>">
                                     <input type="hidden" name="return_url" value="products.php">
                                     <button type="submit" class="btn btn-primary btn-sm rounded-circle" style="width: 35px; height: 35px; min-width: 0; padding: 0 !important; display: flex; align-items: center; justify-content: center;"><i class="fa-solid fa-cart-plus small"></i></button>
@@ -90,4 +87,9 @@ function in_wishlist($conn, $product_id) {
     </div>
 </div>
 
-<?php include 'footer.php'; ?>
+<!-- Floating CRUD Admin Button -->
+<a href="../admin/crud.php" class="floating-crud-btn" title="CRUD Admin Panel">
+    <i class="fa-solid fa-gear"></i>
+</a>
+
+<?php include '../includes/footer.php'; ?>

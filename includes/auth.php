@@ -14,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $stmt = $conn->prepare("SELECT id FROM users WHERE email = ?");
         $stmt->execute([$email]);
         if ($stmt->fetch()) {
-            header("Location: register.php?error=Email already registered");
+            header("Location: ../pages/register.php?error=Email already registered");
             exit();
         }
 
@@ -25,10 +25,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $_SESSION['user_id'] = $new_id;
             $_SESSION['user_name'] = $name;
             $_SESSION['user_email'] = $email;
-            header("Location: index.php?msg=Welcome to King Store, " . $name . "!");
+            header("Location: ../pages/index.php?msg=Welcome to VILO SHOP, " . $name . "!");
             exit();
         } else {
-            header("Location: register.php?error=Registration failed. Try again.");
+            header("Location: ../pages/register.php?error=Registration failed. Try again.");
             exit();
         }
     }
@@ -46,10 +46,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $_SESSION['user_id'] = $user['id'];
             $_SESSION['user_name'] = $user['name'];
             $_SESSION['user_email'] = $email;
-            header("Location: index.php?msg=Welcome back, " . $user['name']);
+            header("Location: ../pages/index.php?msg=Welcome back to VILO SHOP, " . $user['name']);
             exit();
         } else {
-            header("Location: login.php?error=Invalid email or password");
+            header("Location: ../pages/login.php?error=Invalid email or password");
             exit();
         }
     }
@@ -58,7 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 if ($action == 'logout' || isset($_GET['logout'])) {
     session_unset();
     session_destroy();
-    header("Location: index.php");
+    header("Location: ../pages/index.php");
     exit();
 }
 ?>

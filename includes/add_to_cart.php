@@ -8,7 +8,7 @@ if (isset($_POST['product_id'])) {
     $product = $stmt->fetch();
 
     if ($product) {
-        $add_stmt = $conn->prepare("INSERT INTO cart (product_id, quantity) VALUES (?, 1) ON DUPLICATE KEY UPDATE quantity = quantity + 1");
+        $add_stmt = $conn->prepare("INSERT INTO cart (product_id, quantity) VALUES (?, 1) ON DUPLICATE KEY UPDATE quantity = quantity + VALUES(quantity)");
         $add_stmt->execute([$id]);
         
         $msg = $product['name'] . " added to cart!";
@@ -16,10 +16,10 @@ if (isset($_POST['product_id'])) {
             echo $msg; exit;
         }
         
-        $return_url = isset($_POST['return_url']) ? $_POST['return_url'] : 'products.php';
+        $return_url = isset($_POST['return_url']) ? $_POST['return_url'] : '../pages/products.php';
         $sep = (strpos($return_url, '?') !== false) ? '&' : '?';
         header("Location: " . $return_url . $sep . "msg=" . urlencode($msg)); exit;
     }
 }
-header("Location: products.php");
+header("Location: ../pages/products.php");
 ?>

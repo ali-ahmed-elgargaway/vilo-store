@@ -1,6 +1,6 @@
 <?php 
-require_once 'db.php'; 
-include 'header.php'; 
+require_once '../includes/db.php'; 
+include '../includes/header.php'; 
 
 if(!isset($_GET['id'])) { header("Location: products.php"); exit; }
 $id = $_GET['id'];
@@ -30,7 +30,7 @@ if (!$product) {
                     <h5 class="fw-bold border-bottom pb-2 mb-3">Description</h5>
                     <p class="text-muted lead" style="line-height: 1.8;"><?php echo nl2br($product['description']); ?></p>
                 </div>
-                <form action="add_to_cart.php" method="POST" class="mt-auto">
+                <form action="../includes/add_to_cart.php" method="POST" class="mt-auto">
                     <input type="hidden" name="product_id" value="<?php echo $product['id']; ?>">
                     <input type="hidden" name="return_url" value="product.php?id=<?php echo $product['id']; ?>">
                     <button type="submit" class="btn btn-primary btn-lg btn-custom w-100 py-3 d-flex align-items-center justify-content-center gap-2">
@@ -82,5 +82,5 @@ if (!$product) {
 </div>
 <?php 
 }
-include 'footer.php'; 
+include '../includes/footer.php'; 
 ?>

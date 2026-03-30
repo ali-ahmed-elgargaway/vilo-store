@@ -1,6 +1,6 @@
 <?php 
-require_once 'db.php'; 
-include 'header.php'; 
+require_once '../includes/db.php'; 
+include '../includes/header.php'; 
 
 $wishlist_products = [];
 if (isset($_SESSION['user_id'])) {
@@ -41,7 +41,7 @@ if (isset($_SESSION['user_id'])) {
                             
                             <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top border-white border-opacity-10">
                                 <span class="fw-bold text-primary">$<?php echo $product['price']; ?></span>
-                                <form action="add_to_cart.php" method="POST" class="m-0">
+                                <form action="../includes/add_to_cart.php" method="POST" class="m-0">
                                     <input type="hidden" name="product_id" value="<?php echo $product['id']; ?>">
                                     <input type="hidden" name="return_url" value="wishlist.php">
                                     <button type="submit" class="btn btn-primary btn-sm px-3 rounded-pill">Add to Cart</button>
@@ -61,4 +61,4 @@ if (isset($_SESSION['user_id'])) {
     </div>
 </div>
 
-<?php include 'footer.php'; ?>
+<?php include '../includes/footer.php'; ?>

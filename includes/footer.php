@@ -1,17 +1,11 @@
     </main>
 
-    <footer class="footer-custom text-light py-5 mt-auto">
-        <div class="container text-center text-md-start">
-            <div class="row text-center text-md-start">
-                <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mt-3">
-                    <h5 class="text-uppercase mb-4 font-weight-bold" style="color: var(--primary);">KING STORE</h5>
-                    <p class="text-muted">Experience the most elegant shopping journey. Premium quality, exclusive design, and endless possibilities.</p>
-                </div>
-
-                <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
-                    <h5 class="text-uppercase mb-4 font-weight-bold">Shop</h5>
-                    <p><a href="index.php" class="text-muted text-decoration-none small">Home</a></p>
-                    <p><a href="products.php" class="text-muted text-decoration-none small">Products</a></p>
+<footer class="footer-custom text-light py-5 mt-auto">
+    <div class="container text-center text-md-start">
+        <div class="row text-center text-md-start">
+            <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mt-3">
+                <h5 class="text-uppercase mb-4 font-weight-bold" style="color: var(--primary);">VILO SHOP</h5>
+                <p class="text-muted">Experience the most elegant shopping journey. Premium quality, exclusive design, and endless possibilities.</p>
                     <p><a href="cart.php" class="text-muted text-decoration-none small">My Cart</a></p>
                 </div>
 
@@ -36,7 +30,7 @@
             <div class="row align-items-center">
                 <div class="col-12 text-center">
                     <p class="mb-0 text-muted small text-uppercase letter-spacing-1"> Copyright © <?php echo date("Y"); ?> All rights reserved by:
-                        <strong style="color: var(--primary);">King Store</strong>
+                        <strong style="color: var(--primary);">VILO SHOP</strong>
                     </p>
                 </div>
             </div>
