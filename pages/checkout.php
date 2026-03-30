@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once 'db.php';
+require_once '../includes/db.php';
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: login.php?error=Dear customer, please login or register to place your order.");
@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     header("Location: index.php?msg=Order placed successfully!"); exit;
 }
 
-include 'header.php'; 
+include '../includes/header.php'; 
 ?>
 
 <style>
@@ -147,4 +147,4 @@ include 'header.php';
     </div>
 </div>
 
-<?php include 'footer.php'; ?>
+<?php include '../includes/footer.php'; ?>
